@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# allow example env templates
+!.env.example
+!backend/.env.example
+
+# python / backend artifacts
+backend/.env
+backend/*.db
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
