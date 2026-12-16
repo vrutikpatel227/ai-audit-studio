@@ -338,6 +338,11 @@ export function AppShell({
 
           {children}
         </motion.main>
+
+        <footer className="border-t border-white/[0.06] px-4 sm:px-6 lg:px-8 py-4 text-center text-xs text-[#71717A]">
+          © 2026 AI Audit Studio • Developed by{" "}
+          <span className="font-medium text-[#A1A1AA]">Vrutik Patel</span>
+        </footer>
       </div>
     </div>
   );

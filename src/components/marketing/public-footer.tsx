@@ -96,8 +96,9 @@ export function PublicFooter() {
           <p className="text-xs text-[#64748B]">
             © 2026 AI Audit Studio. All rights reserved.
           </p>
-          <p className="text-xs text-[#64748B]">
-            Phase 1 Frontend Preview — Mock Telemetry Mode
+          <p className="text-xs text-[#71717A]">
+            Developed by{" "}
+            <span className="font-medium text-[#FAFAFA]">Vrutik Patel</span>
           </p>
         </div>
       </div>
