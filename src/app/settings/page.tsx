@@ -335,13 +335,6 @@ export default function SettingsPage() {
               </div>
               <Button type="submit">Update Organization</Button>
             </form>
-            <div className="pt-2 border-t border-slate-800">
-              <Link href="/team">
-                <Button variant="secondary" size="sm">
-                  Manage Members, Roles & Permissions
-                </Button>
-              </Link>
-            </div>
           </CardContent>
         </Card>
       )}

@@ -1078,3 +1078,33 @@ def download_report_pdf(
             "Content-Disposition": f'{disp}; filename="{report.id}.pdf"'
         },
     )
+
+
+@app.delete(f"{settings.API_V1_PREFIX}/reports/{{report_id}}")
+def delete_report(
+    report_id: str,
+    auth: tuple[User, UserSession] = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Delete a specific PDF report from the database."""
+    user, _session = auth
+    report = (
+        db.query(AuditReport)
+        .filter(AuditReport.id == report_id, AuditReport.user_id == user.id)
+        .first()
+    )
+    if not report:
+        raise HTTPException(status_code=404, detail="Report not found.")
+
+    name = report.name
+    db.delete(report)
+    _log_activity(
+        db,
+        user.id,
+        user.full_name,
+        "Deleted PDF report from database",
+        name,
+        "report",
+    )
+    db.commit()
+    return {"deleted": True, "reportId": report_id}

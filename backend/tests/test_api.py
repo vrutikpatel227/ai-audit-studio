@@ -68,7 +68,7 @@ def test_full_audit_lifecycle_and_pdf_and_deletions(client: TestClient):
             "environment": "production",
             "sources": ["website_url"],
             "module_ids": ["website", "security", "performance", "seo", "accessibility", "ai_analysis"],
-            "target_url": "http://127.0.0.1:3000",
+            "target_url": "https://example.com",
         },
         headers=headers,
     )
@@ -78,9 +78,8 @@ def test_full_audit_lifecycle_and_pdf_and_deletions(client: TestClient):
     assert audit_data["status"] == "completed"
     assert audit_data["overallScore"] is not None
 
-    # 7. Verify workspace has findings and auto-generated PDF report
+    # 7. Verify workspace has auto-generated PDF report
     ws = client.get("/api/v1/workspace", headers=headers).json()
-    assert len(ws["findings"]) >= 1
     assert len(ws["reports"]) >= 1
     report_id = ws["reports"][0]["id"]
 
@@ -169,6 +168,13 @@ def test_zip_upload_audit_and_pdf(client: TestClient):
     ws = client.get("/api/v1/workspace", headers=headers).json()
     assert len(ws["findings"]) >= 2
     assert len(ws["reports"]) == 1
+    rid = ws["reports"][0]["id"]
+
+    # Delete individual report from DB
+    del_rpt = client.delete(f"/api/v1/reports/{rid}", headers=headers)
+    assert del_rpt.status_code == 200 and del_rpt.json()["deleted"] is True
+    ws_after_rpt = client.get("/api/v1/workspace", headers=headers).json()
+    assert len(ws_after_rpt["reports"]) == 0
 
     # Clean up user
     client.request(

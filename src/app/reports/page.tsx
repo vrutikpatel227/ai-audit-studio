@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Download, Eye, FileText, Plus } from "lucide-react";
+import { CheckCircle2, Download, Eye, FileText, Plus, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,11 +24,14 @@ export default function ReportsPage() {
     audits,
     projects,
     createReport,
+    deleteReport,
     downloadReportPdf,
     getReportPdfUrl,
     backendConnected,
   } = useAppStore();
   const [previewReport, setPreviewReport] = useState<AuditReport | null>(null);
+  const [deletingReport, setDeletingReport] = useState<AuditReport | null>(null);
+  const [deletingBusy, setDeletingBusy] = useState(false);
   const [pdfBlobUrl, setPdfBlobUrl] = useState<string | null>(null);
   const [loadingPdf, setLoadingPdf] = useState(false);
   const [generateOpen, setGenerateOpen] = useState(false);
@@ -157,6 +160,15 @@ export default function ReportsPage() {
                 >
                   <Download className="h-3.5 w-3.5" />
                   Download PDF
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`Delete ${report.id}`}
+                  onClick={() => setDeletingReport(report)}
+                  className="hover:text-[#EF4444]"
+                >
+                  <Trash2 className="h-4 w-4" />
                 </Button>
               </div>
             </CardContent>
@@ -300,6 +312,53 @@ export default function ReportsPage() {
             </div>
           </div>
         )}
+      </Modal>
+
+      {/* Delete Report Confirmation Modal */}
+      <Modal
+        open={Boolean(deletingReport)}
+        onClose={() => !deletingBusy && setDeletingReport(null)}
+        title="Delete Report from Database?"
+        description="Choose whether to permanently remove this PDF report record from your workspace."
+      >
+        <div className="space-y-4">
+          <div className="rounded-lg border border-white/[0.08] bg-[#07090F] p-3.5 text-xs space-y-1">
+            <div className="font-mono text-[#06B6D4]">{deletingReport?.id}</div>
+            <div className="font-semibold text-[#FAFAFA]">
+              {deletingReport?.name}
+            </div>
+            <div className="text-[#A1A1AA]">
+              Audit: {deletingReport?.auditId} • {deletingReport?.projectName}
+            </div>
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button
+              variant="ghost"
+              disabled={deletingBusy}
+              onClick={() => setDeletingReport(null)}
+            >
+              Keep Report
+            </Button>
+            <Button
+              variant="dangerSolid"
+              disabled={deletingBusy}
+              onClick={async () => {
+                if (!deletingReport) return;
+                setDeletingBusy(true);
+                try {
+                  await deleteReport(deletingReport.id);
+                  setDownloadNotice(`Deleted report "${deletingReport.name}" from database.`);
+                  setTimeout(() => setDownloadNotice(null), 4000);
+                  setDeletingReport(null);
+                } finally {
+                  setDeletingBusy(false);
+                }
+              }}
+            >
+              {deletingBusy ? "Deleting..." : "Delete from Database"}
+            </Button>
+          </div>
+        </div>
       </Modal>
     </AppShell>
   );

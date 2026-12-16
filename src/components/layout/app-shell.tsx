@@ -19,7 +19,6 @@ import {
   Search,
   Settings,
   ShieldAlert,
-  Users,
   X,
 } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
@@ -49,10 +48,7 @@ const NAV_GROUPS = [
   },
   {
     label: "Administration",
-    items: [
-      { label: "Team Management", href: "/team", icon: Users },
-      { label: "Settings", href: "/settings", icon: Settings },
-    ],
+    items: [{ label: "Settings", href: "/settings", icon: Settings }],
   },
 ];
 

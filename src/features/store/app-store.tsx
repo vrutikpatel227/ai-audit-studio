@@ -97,6 +97,7 @@ interface AppStoreContextValue {
     audit: AuditSession;
     reportType: ReportType;
   }) => Promise<AuditReport>;
+  deleteReport: (reportId: string) => Promise<void>;
   downloadReportPdf: (report: AuditReport) => Promise<void>;
   getReportPdfUrl: (report: AuditReport) => Promise<string | null>;
   toggleIntegration: (id: string, accountLabel?: string) => void;
@@ -496,6 +497,13 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     return report;
   };
 
+  const deleteReport = async (reportId: string) => {
+    if (getAuthToken()) {
+      await apiRequest(`/reports/${reportId}`, { method: "DELETE" });
+    }
+    setReports((prev) => prev.filter((r) => r.id !== reportId));
+  };
+
   const downloadReportPdf = async (report: AuditReport) => {
     if (getAuthToken()) {
       await apiDownloadBlob(
@@ -597,6 +605,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         exportAuditJson,
         updateFindingStatus,
         createReport,
+        deleteReport,
         downloadReportPdf,
         getReportPdfUrl,
         toggleIntegration,

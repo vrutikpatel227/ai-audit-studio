@@ -16,9 +16,33 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ai-audit-studio.onrender.com"),
   title: "AI Audit Studio — Enterprise Website & Software Auditing Platform",
   description:
     "Analyze websites, source code, APIs and databases with intelligent software auditing. Discover issues, measure quality and generate comprehensive technical reports.",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/logo.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
+  openGraph: {
+    title: "AI Audit Studio — Website & Software Auditing Platform",
+    description:
+      "Automated security, performance, code quality, and PDF technical auditing.",
+    url: "https://ai-audit-studio.onrender.com",
+    siteName: "AI Audit Studio",
+    images: [{ url: "/logo.png", width: 512, height: 512, alt: "AI Audit Studio" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "AI Audit Studio",
+    description: "Enterprise Website & Software Auditing Platform",
+    images: ["/logo.png"],
+  },
 };
 
 export default function RootLayout({
