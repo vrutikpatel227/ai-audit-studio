@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   AlertTriangle,
-  Blocks,
   Code2,
   FileText,
   FolderKanban,
@@ -51,7 +50,6 @@ const NAV_GROUPS = [
   {
     label: "Administration",
     items: [
-      { label: "Integrations", href: "/integrations", icon: Blocks },
       { label: "Team Management", href: "/team", icon: Users },
       { label: "Settings", href: "/settings", icon: Settings },
     ],

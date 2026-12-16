@@ -13,6 +13,7 @@ import {
 } from "recharts";
 import { Gauge, Globe, Play, Timer, Zap } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
+import { LiveScanOverlay } from "@/components/audit/live-scan-overlay";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -77,7 +78,7 @@ export default function PerformancePage() {
         moduleIds: ["performance", "website", "ai_analysis"],
         targetUrl: testUrl.trim(),
       });
-      router.push(`/audits/${session.id}`);
+      router.push(`/audits/live?id=${session.id}`);
     } finally {
       setRunning(false);
     }
@@ -313,6 +314,7 @@ export default function PerformancePage() {
           </CardContent>
         </Card>
       )}
+      <LiveScanOverlay open={running} targetLabel={testUrl} />
     </AppShell>
   );
 }

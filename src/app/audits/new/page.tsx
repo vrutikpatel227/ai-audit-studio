@@ -16,6 +16,7 @@ import {
   Webhook,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
+import { LiveScanOverlay } from "@/components/audit/live-scan-overlay";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -545,6 +546,17 @@ export default function NewAuditPage() {
           </div>
         </CardContent>
       </Card>
+
+      <LiveScanOverlay
+        open={launching}
+        targetLabel={
+          zipFile?.name ||
+          sourceValues.website_url ||
+          sourceValues.api_openapi ||
+          selectedProject?.name ||
+          "Selected Target"
+        }
+      />
     </AppShell>
   );
 }

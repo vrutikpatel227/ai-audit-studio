@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
+import { LiveScanOverlay } from "@/components/audit/live-scan-overlay";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -68,7 +69,7 @@ export default function SecurityCenterPage() {
         moduleIds: ["security", "website", "ai_analysis"],
         targetUrl: quickUrl.trim(),
       });
-      router.push(`/audits/${session.id}`);
+      router.push(`/audits/live?id=${session.id}`);
     } finally {
       setScanning(false);
     }
@@ -254,6 +255,7 @@ export default function SecurityCenterPage() {
           )}
         </CardContent>
       </Card>
+      <LiveScanOverlay open={scanning} targetLabel={quickUrl} />
     </AppShell>
   );
 }
