@@ -109,19 +109,17 @@ const AppStoreContext = createContext<AppStoreContextValue | null>(null);
 export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const initial = mockApiService.getInitialState();
   const [user, setUser] = useState<UserProfile>(initial.user);
-  const [organizationName, setOrganizationName] = useState(
-    "AI Audit Studio Enterprise"
-  );
-  const [projects, setProjects] = useState<Project[]>(initial.projects);
-  const [audits, setAudits] = useState<AuditSession[]>(initial.audits);
-  const [findings, setFindings] = useState<Finding[]>(initial.findings);
-  const [reports, setReports] = useState<AuditReport[]>(initial.reports);
+  const [organizationName, setOrganizationName] = useState("Workspace");
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [audits, setAudits] = useState<AuditSession[]>([]);
+  const [findings, setFindings] = useState<Finding[]>([]);
+  const [reports, setReports] = useState<AuditReport[]>([]);
   const [integrations, setIntegrations] = useState<IntegrationItem[]>(
     initial.integrations
   );
-  const [team, setTeam] = useState<TeamMember[]>(initial.team);
-  const [activity, setActivity] = useState<ActivityLog[]>(initial.activity);
-  const [isAuthenticated, setAuthenticated] = useState<boolean>(true);
+  const [team, setTeam] = useState<TeamMember[]>([]);
+  const [activity, setActivity] = useState<ActivityLog[]>([]);
+  const [isAuthenticated, setAuthenticated] = useState<boolean>(false);
   const [backendConnected, setBackendConnected] = useState<boolean>(false);
 
   const loadWorkspaceFromBackend = useCallback(async () => {

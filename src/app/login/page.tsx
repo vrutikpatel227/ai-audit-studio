@@ -14,8 +14,8 @@ export default function LoginPage() {
   const router = useRouter();
   const { loginUser } = useAppStore();
 
-  const [email, setEmail] = useState("vrutik.patel@aiauditstudio.io");
-  const [password, setPassword] = useState("EnterpriseAudit#2026");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -154,13 +154,6 @@ export default function LoginPage() {
               {loading ? "Signing In..." : "Sign In"}
             </Button>
           </form>
-
-          <div className="mt-5 rounded-lg border border-slate-800 bg-[#080D18]/70 p-3 text-[11px] text-[#94A3B8]">
-            <span className="font-medium text-[#F8FAFC]">Phase 1 Demo Mode:</span>{" "}
-            Pre-filled credentials sign into the mock enterprise workspace. Enter{" "}
-            <code className="text-[#F8FAFC]">wrongpassword</code> to preview the
-            invalid-credentials state.
-          </div>
 
           <p className="mt-6 text-center text-sm text-[#94A3B8]">
             Don&apos;t have an account?{" "}

@@ -40,7 +40,6 @@ from app.security import (
     hash_password,
     verify_password,
 )
-from app.seed import seed_demo_data
 
 MODULE_CATALOG = {
     "website": ("Website Audit", "Playwright Crawler"),
@@ -61,11 +60,6 @@ MODULE_CATALOG = {
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        seed_demo_data(db)
-    finally:
-        db.close()
     yield
 
 
